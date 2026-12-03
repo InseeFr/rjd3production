@@ -1,24 +1,26 @@
 set.seed(2026L)
 tol <- 10L**-12L
 
+rebuild <- function(code) {
+    if (is.null(code)) {
+        return(rjd3x13::x13_spec())
+    }
+    eval(
+        expr = parse(text = paste0("rjd3x13::x13_spec() |>\n", code)),
+        envir = .GlobalEnv
+    )
+}
+
 test_that("rev_set_x11 works", {
     testthat::skip_if_not(
         condition = rjd3jars::check_java_version(silent = TRUE),
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_x11()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_x11(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_x11(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -29,18 +31,10 @@ test_that("rev_add_ramp works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_add_ramp()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_add_ramp(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_add_ramp(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -51,18 +45,10 @@ test_that("rev_set_transform works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_transform()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_transform(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_transform(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -73,18 +59,10 @@ test_that("rev_set_easter works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_easter()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_easter(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_easter(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -95,18 +73,10 @@ test_that("rev_set_basic works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_basic()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_basic(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_basic(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -117,18 +87,10 @@ test_that("rev_set_estimate works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_estimate()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_estimate(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_estimate(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -139,18 +101,10 @@ test_that("rev_add_usrdefvar works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_add_usrdefvar()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_add_usrdefvar(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_add_usrdefvar(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -161,18 +115,10 @@ test_that("rev_set_automodel works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_automodel()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_automodel(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_automodel(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -184,18 +130,10 @@ test_that("rev_set_arima works", {
     )
     for (k in seq_len(100L)) {
         suppressWarnings({
-            spec_ref <- rjd3x13::x13_spec("RSA3") |>
+            spec_ref <- rjd3x13::x13_spec() |>
                 random_set_arima()
 
-            spec_test <- eval(
-                expr = parse(
-                    text = paste0(
-                        "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                        rev_set_arima(spec_ref)
-                    )
-                ),
-                envir = .GlobalEnv
-            )
+            spec_test <- rebuild(rev_set_arima(spec_ref))
         })
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
@@ -207,18 +145,10 @@ test_that("rev_set_benchmarking works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_benchmarking()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_benchmarking(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_benchmarking(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -229,18 +159,10 @@ test_that("rev_set_outlier works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_outlier()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_outlier(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_outlier(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -251,18 +173,10 @@ test_that("rev_set_tradingdays works", {
         message = "Java version is not sufficient."
     )
     for (k in seq_len(100L)) {
-        spec_ref <- rjd3x13::x13_spec("RSA3") |>
+        spec_ref <- rjd3x13::x13_spec() |>
             random_set_tradingdays()
 
-        spec_test <- eval(
-            expr = parse(
-                text = paste0(
-                    "rjd3x13::x13_spec(\"RSA3\") |>\n",
-                    rev_set_tradingdays(spec_ref)
-                )
-            ),
-            envir = .GlobalEnv
-        )
+        spec_test <- rebuild(rev_set_tradingdays(spec_ref))
         testthat::expect_equal(spec_ref, spec_test, tolerance = tol)
     }
 })
@@ -276,9 +190,7 @@ test_that("rev_spec works", {
         suppressWarnings({
             spec_ref <- random_spec()
             spec_test <- eval(
-                expr = parse(
-                    text = rev_spec(spec_ref)
-                ),
+                expr = parse(text = rev_spec(spec_ref)),
                 envir = .GlobalEnv
             )
         })

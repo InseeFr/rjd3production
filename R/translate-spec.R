@@ -10,13 +10,45 @@ keep_format <- function(x) {
     return(output)
 }
 
-rev_add_outlier <- function(x) {
-    if (is.null(x$regarima$regression$outliers)) {
-        return(NULL)
-    }
-    spec_args <- list()
-    outliers <- x$regarima$regression$outliers
+make_call_code <- function(pkg_fn, spec_args) {
+    paste0(
+        pkg_fn,
+        "(\n\t",
+        paste(
+            names(spec_args),
+            "=",
+            keep_format(spec_args),
+            collapse = ",\n\t"
+        ),
+        "\n)"
+    )
+}
 
+drop_default_args <- function(args, defaults) {
+    for (nm in union(names(args), names(defaults))) {
+        if (identical(args[[nm]], defaults[[nm]])) {
+            args[[nm]] <- NULL
+        }
+    }
+    return(args)
+}
+
+restore_group <- function(args, all_args, group) {
+    if (any(group %in% names(args))) {
+        for (nm in intersect(group, names(all_args))) {
+            args[[nm]] <- all_args[[nm]]
+        }
+    }
+    return(args)
+}
+
+outliers_to_args <- function(x) {
+    outliers <- x$regarima$regression$outliers
+    if (is.null(outliers)) {
+        return(list())
+    }
+
+    spec_args <- list()
     spec_args$type <- vapply(
         X = outliers,
         FUN = "[[",
@@ -46,26 +78,30 @@ rev_add_outlier <- function(x) {
         }) |>
         as.double()
 
-    code <- paste0(
-        "rjd3toolkit::add_outlier(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+    return(spec_args)
 }
 
-rev_add_ramp <- function(x) {
-    if (is.null(x$regarima$regression$ramps)) {
+rev_add_outlier <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = outliers_to_args(x),
+        defaults = outliers_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
         return(NULL)
     }
-    spec_args <- list()
-    ramps <- x$regarima$regression$ramps
+    return(make_call_code("rjd3toolkit::add_outlier", spec_args))
+}
 
+ramps_to_args <- function(x) {
+    ramps <- x$regarima$regression$ramps
+    if (is.null(ramps)) {
+        return(list())
+    }
+
+    spec_args <- list()
     spec_args$start <- vapply(
         X = ramps,
         FUN = "[[",
@@ -95,17 +131,21 @@ rev_add_ramp <- function(x) {
         }) |>
         as.double()
 
-    code <- paste0(
-        "rjd3toolkit::add_ramp(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
+    return(spec_args)
+}
+
+rev_add_ramp <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = ramps_to_args(x),
+        defaults = ramps_to_args(default_spec)
     )
-    return(code)
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::add_ramp", spec_args))
 }
 
 rev_one_usrdefvar <- function(spec_args) {
@@ -133,8 +173,12 @@ rev_one_usrdefvar <- function(spec_args) {
     return(code)
 }
 
-rev_add_usrdefvar <- function(x) {
-    if (is.null(x$regarima$regression$users)) {
+rev_add_usrdefvar <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    users <- x$regarima$regression$users
+    if (identical(users, default_spec$regarima$regression$users)) {
         return(NULL)
     }
     code <- vapply(
@@ -146,7 +190,7 @@ rev_add_usrdefvar <- function(x) {
     return(code)
 }
 
-rev_set_x11 <- function(x) {
+x11_to_args <- function(x) {
     spec_args <- x$x11
 
     spec_args$lsigma <- spec_args$lsig
@@ -190,20 +234,24 @@ rev_set_x11 <- function(x) {
         spec_args$sigma.vector <- NULL
     }
 
-    code <- paste0(
-        "rjd3x13::set_x11(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+    return(spec_args)
 }
 
-rev_set_transform <- function(x) {
+rev_set_x11 <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = x11_to_args(x),
+        defaults = x11_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3x13::set_x11", spec_args))
+}
+
+transform_to_args <- function(x) {
     spec_args <- x$regarima$transform
 
     spec_args$fun <- switch(
@@ -212,20 +260,25 @@ rev_set_transform <- function(x) {
         spec_args$fn
     )
     spec_args$fn <- NULL
-    code <- paste0(
-        "rjd3toolkit::set_transform(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_easter <- function(x) {
+rev_set_transform <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = transform_to_args(x),
+        defaults = transform_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_transform", spec_args))
+}
+
+easter_to_args <- function(x) {
     spec_args <- x$regarima$regression$easter
     spec_args$enabled <- toupper(spec_args$type) != "UNUSED"
     if (spec_args$type == "JULIAN") {
@@ -239,56 +292,71 @@ rev_set_easter <- function(x) {
         spec_args$coef.type <- spec_args$coefficient$type
     }
     spec_args$coefficient <- NULL
-    code <- paste0(
-        "rjd3toolkit::set_easter(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_basic <- function(x) {
+rev_set_easter <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = easter_to_args(x),
+        defaults = easter_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_easter", spec_args))
+}
+
+basic_to_args <- function(x) {
     spec_args <- c(x$regarima$basic, x$regarima$basic$span)
     spec_args$frequency <- NULL
     spec_args$span <- NULL
     names(spec_args)[
         names(spec_args) == "preliminaryCheck"
     ] <- "preliminary.check"
-    code <- paste0(
-        "rjd3toolkit::set_basic(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_estimate <- function(x) {
+rev_set_basic <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = basic_to_args(x),
+        defaults = basic_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_basic", spec_args))
+}
+
+estimate_to_args <- function(x) {
     spec_args <- c(x$regarima$estimate, x$regarima$estimate$span)
     spec_args$span <- NULL
-    code <- paste0(
-        "rjd3toolkit::set_estimate(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_automodel <- function(x) {
+rev_set_estimate <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = estimate_to_args(x),
+        defaults = estimate_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_estimate", spec_args))
+}
+
+automodel_to_args <- function(x) {
     spec_args <- x$regarima$automodel
     spec_args$acceptdefault <- spec_args$acceptdef
     spec_args$acceptdef <- NULL
@@ -297,20 +365,25 @@ rev_set_automodel <- function(x) {
     spec_args$reducecv <- spec_args$predcv
     spec_args$predcv <- NULL
     spec_args$fct <- NULL
-    code <- paste0(
-        "rjd3toolkit::set_automodel(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_arima <- function(x) {
+rev_set_automodel <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = automodel_to_args(x),
+        defaults = automodel_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_automodel", spec_args))
+}
+
+arima_to_args <- function(x) {
     spec_args <- c(x$regarima$arima, x$regarima$regression$mean)
     spec_args$mean <- spec_args$value
     spec_args$value <- NULL
@@ -369,20 +442,34 @@ rev_set_arima <- function(x) {
     spec_args$bphi <- NULL
     spec_args$btheta <- NULL
     spec_args$period <- NULL
-    code <- paste0(
-        "rjd3toolkit::set_arima(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_benchmarking <- function(x) {
+rev_set_arima <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    all_args <- arima_to_args(x)
+    spec_args <- drop_default_args(
+        args = all_args,
+        defaults = arima_to_args(default_spec)
+    )
+    # set_arima() splits `coef`/`coef.type` according to `p`, `q`, `bp` and
+    # `bq` taken from the call (NA being interpreted as 0): the six arguments
+    # are coupled and must be redefined together.
+    spec_args <- restore_group(
+        args = spec_args,
+        all_args = all_args,
+        group = c("p", "q", "bp", "bq", "coef", "coef.type")
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_arima", spec_args))
+}
+
+benchmarking_to_args <- function(x) {
     spec_args <- x$benchmarking
     if (!is.null(spec_args$target)) {
         spec_args$target <- switch(
@@ -401,20 +488,25 @@ rev_set_benchmarking <- function(x) {
             NA
         )
     }
-    code <- paste0(
-        "rjd3toolkit::set_benchmarking(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_outlier <- function(x) {
+rev_set_benchmarking <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = benchmarking_to_args(x),
+        defaults = benchmarking_to_args(default_spec)
+    )
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_benchmarking", spec_args))
+}
+
+outlier_detection_to_args <- function(x) {
     spec_args <- c(x$regarima$outlier, x$regarima$outlier$span)
     spec_args$outliers.type <- vapply(
         X = spec_args$outliers,
@@ -432,23 +524,54 @@ rev_set_outlier <- function(x) {
     spec_args$span <- NULL
     spec_args$tc.rate <- spec_args$monthlytcrate
     spec_args$monthlytcrate <- NULL
-    spec_args$defva <- NULL
     spec_args$span.type <- spec_args$type
     spec_args$type <- NULL
-    code <- paste0(
-        "rjd3toolkit::set_outlier(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
-    )
-    return(code)
+
+    return(spec_args)
 }
 
-rev_set_tradingdays <- function(x) {
+rev_set_outlier <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    all_args <- outlier_detection_to_args(x)
+    spec_args <- drop_default_args(
+        args = all_args,
+        defaults = outlier_detection_to_args(default_spec)
+    )
+    # set_outlier() rebuilds the outliers list from `outliers.type` and
+    # `critical.value` only when `outliers.type` is redefined: the two
+    # arguments are coupled and must be redefined together.
+    spec_args <- restore_group(
+        args = spec_args,
+        all_args = all_args,
+        group = c("outliers.type", "critical.value")
+    )
+    # `defva` can only be redefined through `critical.value[1]`:
+    # * when only `defva` differs from the default, `critical.value` is
+    #   redefined as the scalar `defva` (the outliers list is left alone);
+    # * an empty `critical.value` must not be redefined, as it would set
+    #   `defva` to NA.
+    if (
+        "defva" %in% names(spec_args) && !"critical.value" %in% names(spec_args)
+    ) {
+        spec_args$critical.value <- spec_args$defva
+    }
+    if (
+        "critical.value" %in%
+            names(spec_args) &&
+            length(spec_args$critical.value) == 0L
+    ) {
+        spec_args$critical.value <- NULL
+    }
+    spec_args$defva <- NULL
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_outlier", spec_args))
+}
+
+td_to_args <- function(x) {
     spec_args <- x$regarima$regression$td
 
     if (!is.null(spec_args$lpcoefficient)) {
@@ -505,17 +628,21 @@ rev_set_tradingdays <- function(x) {
     spec_args$ptest1 <- NULL
     spec_args$ptest2 <- NULL
 
-    code <- paste0(
-        "rjd3toolkit::set_tradingdays(\n\t",
-        paste(
-            names(spec_args),
-            "=",
-            keep_format(spec_args),
-            collapse = ",\n\t"
-        ),
-        "\n)"
+    return(spec_args)
+}
+
+rev_set_tradingdays <- function(x, default_spec = NULL) {
+    if (is.null(default_spec)) {
+        default_spec <- rjd3x13::x13_spec()
+    }
+    spec_args <- drop_default_args(
+        args = td_to_args(x),
+        defaults = td_to_args(default_spec)
     )
-    return(code)
+    if (length(spec_args) == 0L) {
+        return(NULL)
+    }
+    return(make_call_code("rjd3toolkit::set_tradingdays", spec_args))
 }
 
 #' @title Reverse Engineering of rjd3 Specifications
@@ -540,16 +667,24 @@ rev_set_tradingdays <- function(x) {
 #' sufficient code to reproduce the specification, but only the part dedicated
 #' to them (outliers, trading days regressors, x11 filters, etc.).
 #'
-#' The generated code is neither unique nor optimal.
+#' The generated code is not unique: different codes can generate the same
+#' specification.
 #'
-#' That is, different codes (other than the one generated by rev_spec) can
-#' generate the same specification.
-#' It is not optimal because it does not use
-#' the default values of the functions but clearly redefines all the parameters.
+#' The generated pipeline always starts from the default specification
+#' `rjd3x13::x13_spec()` (the `RSA4` preset). The returned code only contains
+#' the differences between `x` and this default specification: a `set_XXX()`
+#' call is omitted when the corresponding part of the specification is
+#' unchanged, and within each call only the arguments whose value differs
+#' from the default one are redefined. This produces the most compact code
+#' that reproduces the specification from `x13_spec()`.
+#'
+#' When the specification is equal to the default one, `rev_spec()` simply
+#' returns `rjd3x13::x13_spec()`.
 #'
 #' @returns
 #' Each `rev_XXX()` function returns a character string containing executable R
-#' code.
+#' code, or `NULL` when the corresponding part of the specification is equal to
+#' the default one.
 #' `rev_spec()` returns a complete multi-line pipeline.
 #'
 #' @examplesIf rjd3jars::check_java_version(silent = TRUE)
@@ -565,22 +700,29 @@ rev_set_tradingdays <- function(x) {
 #'
 #' @export
 rev_spec <- function(x) {
-    code <- c(
-        rev_add_outlier(x),
-        rev_add_ramp(x),
-        rev_add_usrdefvar(x),
-        rev_set_x11(x),
-        rev_set_automodel(x),
-        rev_set_arima(x),
-        rev_set_transform(x),
-        rev_set_easter(x),
-        rev_set_basic(x),
-        rev_set_estimate(x),
-        rev_set_outlier(x),
-        rev_set_tradingdays(x),
-        rev_set_benchmarking(x)
-    ) |>
-        paste(collapse = " |>\n") |>
+    default_spec <- rjd3x13::x13_spec()
+
+    calls <- c(
+        rev_add_outlier(x, default_spec),
+        rev_add_ramp(x, default_spec),
+        rev_add_usrdefvar(x, default_spec),
+        rev_set_x11(x, default_spec),
+        rev_set_automodel(x, default_spec),
+        rev_set_arima(x, default_spec),
+        rev_set_transform(x, default_spec),
+        rev_set_easter(x, default_spec),
+        rev_set_basic(x, default_spec),
+        rev_set_estimate(x, default_spec),
+        rev_set_outlier(x, default_spec),
+        rev_set_tradingdays(x, default_spec),
+        rev_set_benchmarking(x, default_spec)
+    )
+
+    if (length(calls) == 0L) {
+        return("rjd3x13::x13_spec()")
+    }
+
+    code <- paste(calls, collapse = " |>\n") |>
         paste("rjd3x13::x13_spec() |>\n", ... = _) |>
         gsub(pattern = "\n", replacement = "\n\t", fixed = TRUE)
 
