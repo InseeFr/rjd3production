@@ -553,13 +553,13 @@ rev_set_outlier <- function(x, default_spec = NULL) {
     # * an empty `critical.value` must not be redefined, as it would set
     #   `defva` to NA.
     if (
-        "defva" %in% names(spec_args) &&
-            !"critical.value" %in% names(spec_args)
+        "defva" %in% names(spec_args) && !"critical.value" %in% names(spec_args)
     ) {
         spec_args$critical.value <- spec_args$defva
     }
     if (
-        "critical.value" %in% names(spec_args) &&
+        "critical.value" %in%
+            names(spec_args) &&
             length(spec_args$critical.value) == 0L
     ) {
         spec_args$critical.value <- NULL
