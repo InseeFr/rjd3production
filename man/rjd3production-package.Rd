@@ -6,6 +6,8 @@
 \alias{rjd3production-package}
 \title{rjd3production: Automate production of Seasonally Adjusted data with 'JDemetra+' and R}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 A comprehensive tool for setting up production processes of seasonally adjusted data, using 'JDemetra+' (version 3) and 'rjdverse' packages. This includes setting up a new working environment, creating and selecting calendar regressors, customizing specifications (including calendar regressors and outliers) at a workspace level, making a workspace readable by the 'cruncher' and the Graphical user Interface, removing non significant outliers, and comparing workspaces.
 }
 \seealso{
