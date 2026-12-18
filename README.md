@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# {rjd3production}
+# {rjd3production} <a href="https://rjdverse.github.io/rjd3production/"><img src="man/figures/logo.png" align="right" height="150" style="float:right; height:150px;"/></a>
 
 <!-- badges: start -->
 
@@ -14,6 +14,7 @@ status](https://www.r-pkg.org/badges/version/rjd3production)](https://CRAN.R-pro
 built](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml)
 [![Codecov test
 coverage](https://codecov.io/gh/InseeFr/rjd3production/graph/badge.svg)](https://app.codecov.io/gh/InseeFr/rjd3production)
+
 <!-- badges: end -->
 
 <div data-align="center">
