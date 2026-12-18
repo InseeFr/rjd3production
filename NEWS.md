@@ -7,6 +7,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+* `rev_spec()` now returns the most compact code to reproduce a specification. [#72](https://github.com/InseeFr/rjd3production/issues/72)
 ### Fixed
 
 * `verif_LY()`: fix typo with `"Multiplicatif"` instead of `"Multiplicative"`, to select the mod.
