@@ -7,6 +7,15 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+* `rev_spec()` now returns the most compact code to reproduce a specification. [#72](https://github.com/InseeFr/rjd3production/issues/72)
+### Fixed
+
+* `verif_LY()`: fix typo with `"Multiplicatif"` instead of `"Multiplicative"`, to select the mod.
+* `random_add_ramp()`: ramp names are now generated from the ramp start/end dates instead of the (non-existent) outlier type/date fields, which used to produce invalid names.
+* `assign_outliers()`: outliers are now assigned to the matching series instead of a hardcoded series name.
+
 ## [1.2.0] - 2026-10-02
 
 ### Added

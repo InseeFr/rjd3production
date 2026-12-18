@@ -49,12 +49,8 @@ create_insee_context(
 \value{
 \itemize{
 \item \code{create_french_calendar()} returns a \code{national_calendar} object.
-\item \code{create_insee_regressors()} returns a matrix of calendar regressors (trading days
-}
-\itemize{
-\item Leap Year).
-}
-\itemize{
+\item \code{create_insee_regressors()} returns a matrix of calendar regressors
+(trading days + Leap Year).
 \item \code{create_insee_regressors_sets()} returns a list of regressor sets (\code{REG1},
 \code{REG2}, …, \code{REG6}, with or without Leap Year).
 \item \code{create_insee_context()} returns a \code{modelling_context} object.
