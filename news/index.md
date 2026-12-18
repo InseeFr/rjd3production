@@ -10,6 +10,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### [Unreleased](https://github.com/InseeFr/rjd3production/compare/v1.2.0...HEAD)
 
+#### Fixed
+
+- [`assign_outliers()`](https://inseefr.github.io/rjd3production/reference/regression_tools.md):
+  outliers are now assigned to the matching series instead of a
+  hardcoded series name.
+
 ### [1.2.0](https://github.com/InseeFr/rjd3production/compare/v1.1.1...v1.2.0) - 2026-10-02
 
 #### Added
