@@ -10,14 +10,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### [Unreleased](https://github.com/InseeFr/rjd3production/compare/v1.2.0...HEAD)
 
-#### Fixed
+#### Changed
+
+- [`rev_spec()`](https://inseefr.github.io/rjd3production/reference/translate-spec.md)
+  now returns the most compact code to reproduce a specification.
+  [\#72](https://github.com/InseeFr/rjd3production/issues/72) \### Fixed
 
 - [`verif_LY()`](https://inseefr.github.io/rjd3production/reference/diagnostics_selection.md):
   fix typo with `"Multiplicatif"` instead of `"Multiplicative"`, to
   select the mod.
+
 - `random_add_ramp()`: ramp names are now generated from the ramp
   start/end dates instead of the (non-existent) outlier type/date
   fields, which used to produce invalid names.
+
 - [`assign_outliers()`](https://inseefr.github.io/rjd3production/reference/regression_tools.md):
   outliers are now assigned to the matching series instead of a
   hardcoded series name.
