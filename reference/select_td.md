@@ -98,8 +98,8 @@ select_td(ABS[, 1])
 #> Computing spec REG3_LY ...Done !
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
-#>      series regs
-#> 1 my_series REG6
+#>      series    regs
+#> 1 my_series REG6_LY
 
 # Multiple series
 select_td(ABS[, 5:7])
@@ -145,10 +145,10 @@ select_td(ABS[, 5:7])
 #> Computing spec REG3_LY ...Done !
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
-#>         series regs
-#> 1 X0.2.05.10.M REG3
-#> 2 X0.2.04.10.M REG3
-#> 3 X0.2.03.10.M REG5
+#>         series    regs
+#> 1 X0.2.05.10.M REG3_LY
+#> 2 X0.2.04.10.M REG3_LY
+#> 3 X0.2.03.10.M    REG5
 
 # Restrict regressors sets
 my_context <- create_insee_context(s = ABS)
@@ -176,9 +176,9 @@ select_td(ABS[, 5:7], context = my_context)
 #> Computing spec REG1_LY ...Done !
 #> Computing spec REG6 ...Done !
 #> Computing spec REG6_LY ...Done !
-#>         series regs
-#> 1 X0.2.05.10.M REG6
-#> 2 X0.2.04.10.M REG6
-#> 3 X0.2.03.10.M REG6
+#>         series    regs
+#> 1 X0.2.05.10.M REG6_LY
+#> 2 X0.2.04.10.M REG6_LY
+#> 3 X0.2.03.10.M    REG6
 # }
 ```

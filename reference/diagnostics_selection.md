@@ -227,7 +227,7 @@ diags <- rjd3production:::all_diagnostics(
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
 rjd3production:::verif_LY("REG6_LY", diags)
-#> [1] "REG6"
+#> [1] "REG6_LY"
 
 # Select regressions for one series
 rjd3production:::select_td_one_series(
@@ -246,6 +246,6 @@ rjd3production:::select_td_one_series(
 #> Computing spec REG3_LY ...Done !
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
-#> [1] "REG6"
+#> [1] "REG6_LY"
 # }
 ```

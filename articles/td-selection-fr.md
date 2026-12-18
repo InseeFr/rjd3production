@@ -64,10 +64,10 @@ td_table <- select_td(ABS[, seq_len(3L)])
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
 print(td_table)
-#>         series regs
-#> 1 X0.2.09.10.M REG6
-#> 2 X0.2.08.10.M REG6
-#> 3 X0.2.07.10.M REG6
+#>         series    regs
+#> 1 X0.2.09.10.M REG6_LY
+#> 2 X0.2.08.10.M REG6_LY
+#> 3 X0.2.07.10.M REG6_LY
 ```
 
 ### Import / Export
@@ -79,9 +79,9 @@ au format `.yaml` et le réimporter ultérieurement :
 
 path_td <- tempfile(pattern = "td-table", fileext = ".yaml")
 export_td(td_table, path_td)
-#> The td table will be written at /tmp/RtmpKrQPlu/td-table21482551d944.yaml
+#> The td table will be written at /tmp/Rtmp9huQAq/td-table20f159274669.yaml
 td_table2 <- import_td(path = path_td)
-#> The td table will be read at  /tmp/RtmpKrQPlu/td-table21482551d944.yaml
+#> The td table will be read at  /tmp/Rtmp9huQAq/td-table20f159274669.yaml
 waldo::compare(td_table, td_table2)
 #> ✔ No differences
 ```
