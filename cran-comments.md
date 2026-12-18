@@ -1,3 +1,13 @@
+## Submission of {rjd3production} v1.3.0 - 2026-12-18
+
+### R CMD check results
+
+* checked on windows, mac, ubuntu
+* checked with the Win-Builder of the CRAN
+
+0 errors | 0 warnings | 1 note
+
+
 ## Submission of {rjd3production} v1.2.0 - 2026-09-30
 
 ### R CMD check results
