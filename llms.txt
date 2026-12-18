@@ -1,29 +1,31 @@
 # {rjd3production}
 
-[![R-CMD-check](https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml)
-[![lint](https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml)
-
-[![GH Pages
-built](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml)
-
 ## [🇫🇷 README en français](#pr%C3%A9sentation) \| [🇬🇧 README in english](#overview)
 
 ### Présentation
 
 **{rjd3production}** aide les producteurs de données CVS-CJO à mettre en
-place des chaînes de production.
+place des chaînes de production en utilisant
+[JDemetra+](https://jdemetra.org/).
+
+Pour plus d’information sur les processus de production de données
+désaisonnalisées consulter <https://prod.jdemetra.org/>
+
+Les utilisateurs de l’interface graphique peuvent automatiser un grand
+nombre d’opérations intensives en “clics”.
 
 Il permet notamment de :
 
-- Créer des calendriers français et régresseurs de calendrier
-  compatibles JDemetra+
+- Identifier des SA-Items par leur nom
 
-- Identifier des SAI par leur nom
+- Créer un calendrier français et des régresseurs de calendrier
+  compatibles avec JDemetra+
 
-- Selectionner les jeux de calendrier pour une ou plusieurs séries
+- Sélectionner le jeux de regresseurs de calendrier optimal pour une ou
+  plusieurs séries
 
 - Manipuler les régresseurs de calendrier et les outliers d’un Workspace
-  selon la dynamique suivante:
+  JDemetra+ selon la dynamique suivante:
 
   - Les fonctions `import_XXX()` et `export_XXX()` permettent de
     convertir les data.frame contenant les outliers et régresseurs de
@@ -76,14 +78,13 @@ flowchart LR
 
 L’exécution des packages rjd3 nécessite **Java 21 ou plus**. La manière
 de mettre en place une telle configuration dans R est expliquée
-[ici](https://jdemetra-new-documentation.netlify.app/#Rconfig).
+[ici](https://doc.jdemetra.org/#Rconfig).
 
 ### Latest release
 
-Pour obtenir la version stable actuelle (à partir de la dernière
-version) :
+Pour obtenir la dernière release :
 
-Depuis le CRAN :
+- Depuis le CRAN :
 
 ``` r
 
@@ -98,12 +99,11 @@ install.packages("rjd3production")
 remotes::install_github("InseeFr/rjd3production@*release")
 ```
 
-- De
-  [r-universe](https://TanguyBarthelemy.r-universe.dev/rjd3production) :
+- De [r-universe](https://InseeFr.r-universe.dev/rjd3production) :
 
 ``` r
 
-install.packages("rjd3production", repos = c("https://TanguyBarthelemy.r-universe.dev", "https://cloud.r-project.org"))
+install.packages("rjd3production", repos = c("https://InseeFr.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 ### Version de développement
@@ -117,22 +117,26 @@ Vous pouvez installer la version de développement de
 remotes::install_github("InseeFr/rjd3production")
 ```
 
-## 🇬🇧 README in english
-
 ### Overview
 
-**{rjd3production}** helps producers of seasonal data to set up
-production lines.
+**{rjd3production}** helps setting up a production process of seasonally
+adjusted (SA) data with [JDemetra+](https://jdemetra.org/).
 
-In particular, it enables you to:
+Form more information on this type of statistical production check out
+<https://prod.jdemetra.org/>.
 
-- Create JDemetra+-compatible French calendars and calendar regressors
+Users of the Graphical User Interface can automate many operations which
+would otherwise be click-intensive.
 
-- Identify SAIs by name
+In particular, it allows to:
 
-- Select calendar sets for one or more series
+- Identify SA-items by name
 
-- Manipulate Workspace calendar regressors and outliers according to the
+- Create JDemetra+-compatible (French) calendars and calendar regressors
+
+- Select optimal calendar regressors for one or several series
+
+- Wrangle calendar regressors and outliers in a workspace with the
   following dynamics:
 
   - The `import_XXX()` and `export_XXX()` functions convert data.frames
@@ -179,9 +183,16 @@ flowchart LR
 
 ### Installation
 
-To get the current stable version (from the latest release):
+**{rjd3production}** relies on the
+[**{rJava}**](https://CRAN.R-project.org/package=rJava) package
 
-From CRAN:
+Running rjd3 packages requires **Java 21 or higher**. Instructions on
+how to set up this configuration in R are available
+[here](https://doc.jdemetra.org/#Rconfig).
+
+To get the latest release:
+
+- From CRAN :
 
 ``` r
 
@@ -196,12 +207,11 @@ install.packages("rjd3production")
 remotes::install_github("InseeFr/rjd3production@*release")
 ```
 
-- From
-  [r-universe](https://TanguyBarthelemy.r-universe.dev/rjd3production):
+- From [r-universe](https://InseeFr.r-universe.dev/rjd3production):
 
 ``` r
 
-install.packages("rjd3production", repos = c("https://TanguyBarthelemy.r-universe.dev", "https://cloud.r-project.org"))
+install.packages("rjd3production", repos = c("https://InseeFr.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 ### Development version
@@ -219,28 +229,29 @@ remotes::install_github("InseeFr/rjd3production")
 
 ## Initialisation
 
-Functions to create object with default Insee information
+Functions to initialise a R project structure structure suitable for SA
+production
 
 - [`init_env()`](https://inseefr.github.io/rjd3production/reference/init_env.md)
   : Initialize a seasonal adjustment project environment
 
 ## Creation
 
-Functions to create object with default Insee information
+Functions to create objects (with default Insee information)
 
+- [`create_ws_from_data()`](https://inseefr.github.io/rjd3production/reference/create_ws_from_data.md)
+  : Create a Workspace from Data
+- [`create_specs_set()`](https://inseefr.github.io/rjd3production/reference/create_specs_set.md)
+  : Creating a set of X13 specifications
 - [`create_french_calendar()`](https://inseefr.github.io/rjd3production/reference/insee_modelling.md)
   [`create_insee_regressors()`](https://inseefr.github.io/rjd3production/reference/insee_modelling.md)
   [`create_insee_regressors_sets()`](https://inseefr.github.io/rjd3production/reference/insee_modelling.md)
   [`create_insee_context()`](https://inseefr.github.io/rjd3production/reference/insee_modelling.md)
   : French modelling context, calendar and trading days regressors.
-- [`create_specs_set()`](https://inseefr.github.io/rjd3production/reference/create_specs_set.md)
-  : Creating a set of X13 specifications
-- [`create_ws_from_data()`](https://inseefr.github.io/rjd3production/reference/create_ws_from_data.md)
-  : Create a Workspace from Data
 
 ## Comparison
 
-Compare different WS
+Compare different Workspaces
 
 - [`compare()`](https://inseefr.github.io/rjd3production/reference/compare.md)
   : Compare series across workspaces
@@ -249,7 +260,7 @@ Compare different WS
 
 ## Retrieve information
 
-Get information from a whole WS and identify by name
+Retrieve information from an entire Workspace and identify it by name
 
 - [`get_jsai_by_name()`](https://inseefr.github.io/rjd3production/reference/get_jsai_by_name.md)
   : Retrieve a SA-Item by its name
@@ -258,9 +269,10 @@ Get information from a whole WS and identify by name
 - [`get_series()`](https://inseefr.github.io/rjd3production/reference/get_series.md)
   : Extract all series from a SA-Item
 
-## Modify WS
+## Modify a Workspace
 
-Modification of a WS with applying a property to each SAP and SAI
+Modification of a Workspace by applying a property to each SA-Processing
+(SAP) and SA-Item (SAI)
 
 - [`add_raw_data_path()`](https://inseefr.github.io/rjd3production/reference/add_raw_data_path.md)
   : Add raw data from a file to a JWS workspace
@@ -271,19 +283,18 @@ Modification of a WS with applying a property to each SAP and SAI
 - [`make_ws_crunchable()`](https://inseefr.github.io/rjd3production/reference/make_ws_crunchable.md)
   : Make a workspace crunchable
 
-## Rev-engineer
+## Reverse-engineer
 
-Get code from a specification and generate random specifications
+Turn a specification into R code and generate random specifications
 
 - [`rev_spec()`](https://inseefr.github.io/rjd3production/reference/translate-spec.md)
   : Reverse Engineering of rjd3 Specifications
 - [`random_spec()`](https://inseefr.github.io/rjd3production/reference/random-spec.md)
   : Random JDemetra+ Specifications Generator
 
-## Global workflow
+## Parametrize regression variables in the preadjustment phase
 
-Function to retrieve regressions information, apply, export and import
-it
+Functions to retrieve and assign regression variables
 
 - [`assign_outliers()`](https://inseefr.github.io/rjd3production/reference/regression_tools.md)
   [`assign_td()`](https://inseefr.github.io/rjd3production/reference/regression_tools.md)
@@ -308,11 +319,11 @@ Deprecated functions
 
 ### All vignettes
 
-- [Setup a production chain with
+- [Setup a production process of Seasonally Adjusted series, with
   JDemetra+](https://inseefr.github.io/rjd3production/articles/process-en.md):
-- [Mise en place d'une chaîne de
-  production](https://inseefr.github.io/rjd3production/articles/process-fr.md):
-- [Selection of calendar td
-  regressors](https://inseefr.github.io/rjd3production/articles/td-selection-en.md):
+- [Mise en place d'une chaîne de production de séries
+  cvs-cjo](https://inseefr.github.io/rjd3production/articles/process-fr.md):
+- [Calendar regressors
+  selection](https://inseefr.github.io/rjd3production/articles/td-selection-en.md):
 - [Sélection des régresseurs de
-  calendriers](https://inseefr.github.io/rjd3production/articles/td-selection-fr.md):
+  calendrier](https://inseefr.github.io/rjd3production/articles/td-selection-fr.md):

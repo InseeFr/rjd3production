@@ -1,4 +1,4 @@
-# Diagnostics Extraction on Calendar Correction with different sets of regressors
+# Diagnostics on Calendar Correction with different sets of regressors
 
 These functions allow to extract diagnostics from X13-Arima models with
 different sets of calendar regressors in order to evaluate different
@@ -8,24 +8,47 @@ specifications and select the most appropriate calendar regressors set
 ## Usage
 
 ``` r
-get_LY_info(smod, verbose = TRUE)
+get_LY_info(mod, verbose = TRUE)
 
-one_diagnostic(series, spec, context)
+one_diagnostic(
+  series,
+  spec,
+  context,
+  thresholds = getOption("rjd3production.thresholds"),
+  verbose = TRUE
+)
 
-all_diagnostics(series, specs_set, context)
+all_diagnostics(
+  series,
+  specs_set,
+  context,
+  thresholds = getOption("rjd3production.thresholds"),
+  verbose = TRUE
+)
 
-verif_LY(jeu, diags)
+verif_LY(jeu, diags, thresholds = getOption("rjd3production.thresholds"))
 
-select_reg_one_series(series, name = "", specs_set = NULL, context = NULL, ...)
+select_td_one_series(
+  series,
+  name = "",
+  specs_set = NULL,
+  context = NULL,
+  ...,
+  thresholds = getOption("rjd3production.thresholds"),
+  verbose = TRUE
+)
 ```
 
 ## Arguments
 
-- smod:
+- mod:
 
-  [list](https://rdrr.io/r/base/list.html) Result of
-  [`summary()`](https://rdrr.io/r/base/summary.html) applied to an X13
-  model.
+  [list](https://rdrr.io/r/base/list.html) An X13 model.
+
+- verbose:
+
+  Boolean indicating whether to print additional information. Default is
+  `TRUE`.
 
 - series:
 
@@ -42,6 +65,12 @@ select_reg_one_series(series, name = "", specs_set = NULL, context = NULL, ...)
   [list](https://rdrr.io/r/base/list.html) Modelling context with
   regressors and calendars (from
   [`rjd3toolkit::modelling_context()`](https://rjdverse.github.io/rjd3toolkit/reference/modelling_context.html)).
+
+- thresholds:
+
+  The thresholds used to compare the different model and set a grade to
+  an adjustment based on the td residuals p-value and leap year
+  significancy.
 
 - specs_set:
 
@@ -99,7 +128,7 @@ select_reg_one_series(series, name = "", specs_set = NULL, context = NULL, ...)
 - `verif_LY()` : Name of the chosen regression set (possibly without
   LY).
 
-- `select_reg_one_series()` : Name of the selected regression set.
+- `select_td_one_series()` : Name of the selected regression set.
 
 ## Details
 
@@ -115,32 +144,44 @@ select_reg_one_series(series, name = "", specs_set = NULL, context = NULL, ...)
 - `verif_LY()` checks whether the leap-year effect should be kept or
   removed.
 
-- `select_reg_one_series()` selects the best calendar regressors set for
+- `select_td_one_series()` selects the best calendar regressors set for
   a single series.
 
 ## Examples
 
 ``` r
+
+library("rjd3toolkit")
+
+# \donttest{
 # Create a modelling context
-my_context <- create_insee_context(s = AirPassengers)
+my_context <- create_insee_context(s = ABS)
 
 # Generate specification sets
 my_set <- create_specs_set(context = my_context)
 
 # Extract LY info
-mod <- rjd3x13::x13(AirPassengers, spec = "RSA3")
-rjd3production:::get_LY_info(summary(mod))
+mod <- rjd3x13::x13(ABS[, 1], spec = "RSA3")
+rjd3production:::get_LY_info(mod)
 #>   LY_coeff LY_p_value
 #> 1       NA         NA
 
 # Compute diagnostics for one spec
 spec <- my_set[[8L]]
-rjd3production:::one_diagnostic(series = AirPassengers, spec, context = my_context)
+rjd3production:::one_diagnostic(
+    series = ABS[, 1],
+    spec,
+    context = my_context
+)
 #>   note     aicc           mode   LY_coeff  LY_p_value
-#> 1    0 965.5798 Multiplicative 0.04282008 0.004105741
+#> 1   15 4303.737 Multiplicative 0.03630864 0.002140071
 
 # Compute diagnostics for all specs
-rjd3production:::all_diagnostics(series = AirPassengers, specs_set = my_set, context = my_context)
+rjd3production:::all_diagnostics(
+    series = ABS[, 1],
+    specs_set = my_set,
+    context = my_context
+)
 #> Computing spec No_TD ...Done !
 #> Computing spec REG1 ...Done !
 #> Computing spec REG2 ...Done !
@@ -153,23 +194,23 @@ rjd3production:::all_diagnostics(series = AirPassengers, specs_set = my_set, con
 #> Computing spec REG3_LY ...Done !
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
-#>            regs note     aicc           mode     LY_coeff   LY_p_value
-#> No_TD     No_TD    3 987.3845 Multiplicative           NA           NA
-#> REG1       REG1    0 971.5899 Multiplicative -0.002719545 1.511018e-05
-#> REG2       REG2    0 973.7502 Multiplicative           NA           NA
-#> REG3       REG3    0 975.7970 Multiplicative           NA           NA
-#> REG5       REG5    0 951.3999 Multiplicative           NA           NA
-#> REG6       REG6    0 980.0282 Multiplicative           NA           NA
-#> LY           LY    3 984.0518 Multiplicative  0.039174106 1.941394e-02
-#> REG1_LY REG1_LY    0 965.5798 Multiplicative  0.042820081 4.105741e-03
-#> REG2_LY REG2_LY    0 952.8547 Multiplicative  0.045206262 6.698235e-04
-#> REG3_LY REG3_LY    0 969.7974 Multiplicative  0.042993814 4.285800e-03
-#> REG5_LY REG5_LY    0 971.7842 Multiplicative  0.044359491 3.809563e-03
-#> REG6_LY REG6_LY    0 974.0675 Multiplicative  0.043817320 4.819346e-03
+#>            regs note     aicc           mode   LY_coeff   LY_p_value
+#> No_TD     No_TD   15 4309.092 Multiplicative         NA           NA
+#> REG1       REG1   15 4311.162 Multiplicative         NA           NA
+#> REG2       REG2   15 4307.333 Multiplicative         NA           NA
+#> REG3       REG3   15 4254.210 Multiplicative         NA           NA
+#> REG5       REG5   15 4252.708 Multiplicative         NA           NA
+#> REG6       REG6    3 4232.844 Multiplicative         NA           NA
+#> LY           LY   15 4301.656 Multiplicative 0.03633466 0.0021077834
+#> REG1_LY REG1_LY   15 4303.737 Multiplicative 0.03630864 0.0021400711
+#> REG2_LY REG2_LY   15 4299.263 Multiplicative 0.03721476 0.0015120248
+#> REG3_LY REG3_LY   15 4233.953 Multiplicative 0.04192377 0.0001223889
+#> REG5_LY REG5_LY   15 4242.804 Multiplicative 0.03814784 0.0005888958
+#> REG6_LY REG6_LY    3 4221.123 Multiplicative 0.03900895 0.0002281020
 
 # Check whether LY should be removed
 diags <- rjd3production:::all_diagnostics(
-    series = AirPassengers,
+    series = ABS[, 1],
     specs_set = my_set,
     context = my_context
 )
@@ -189,7 +230,10 @@ rjd3production:::verif_LY("REG6_LY", diags)
 #> [1] "REG6"
 
 # Select regressions for one series
-rjd3production:::select_reg_one_series(series = AirPassengers, context = my_context)
+rjd3production:::select_td_one_series(
+    series = ABS[, 1],
+    context = my_context
+)
 #> Computing spec No_TD ...Done !
 #> Computing spec REG1 ...Done !
 #> Computing spec REG2 ...Done !
@@ -202,5 +246,6 @@ rjd3production:::select_reg_one_series(series = AirPassengers, context = my_cont
 #> Computing spec REG3_LY ...Done !
 #> Computing spec REG5_LY ...Done !
 #> Computing spec REG6_LY ...Done !
-#> [1] "REG5"
+#> [1] "REG6"
+# }
 ```

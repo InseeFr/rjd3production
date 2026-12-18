@@ -1,29 +1,31 @@
 # {rjd3production}
 
-[![R-CMD-check](https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml)
-[![lint](https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml)
-
-[![GH Pages
-built](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml)
-
 ## [🇫🇷 README en français](#pr%C3%A9sentation) \| [🇬🇧 README in english](#overview)
 
 ### Présentation
 
 **{rjd3production}** aide les producteurs de données CVS-CJO à mettre en
-place des chaînes de production.
+place des chaînes de production en utilisant
+[JDemetra+](https://jdemetra.org/).
+
+Pour plus d’information sur les processus de production de données
+désaisonnalisées consulter <https://prod.jdemetra.org/>
+
+Les utilisateurs de l’interface graphique peuvent automatiser un grand
+nombre d’opérations intensives en “clics”.
 
 Il permet notamment de :
 
-- Créer des calendriers français et régresseurs de calendrier
-  compatibles JDemetra+
+- Identifier des SA-Items par leur nom
 
-- Identifier des SAI par leur nom
+- Créer un calendrier français et des régresseurs de calendrier
+  compatibles avec JDemetra+
 
-- Selectionner les jeux de calendrier pour une ou plusieurs séries
+- Sélectionner le jeux de regresseurs de calendrier optimal pour une ou
+  plusieurs séries
 
 - Manipuler les régresseurs de calendrier et les outliers d’un Workspace
-  selon la dynamique suivante:
+  JDemetra+ selon la dynamique suivante:
 
   - Les fonctions `import_XXX()` et `export_XXX()` permettent de
     convertir les data.frame contenant les outliers et régresseurs de
@@ -76,14 +78,13 @@ flowchart LR
 
 L’exécution des packages rjd3 nécessite **Java 21 ou plus**. La manière
 de mettre en place une telle configuration dans R est expliquée
-[ici](https://jdemetra-new-documentation.netlify.app/#Rconfig).
+[ici](https://doc.jdemetra.org/#Rconfig).
 
 ### Latest release
 
-Pour obtenir la version stable actuelle (à partir de la dernière
-version) :
+Pour obtenir la dernière release :
 
-Depuis le CRAN :
+- Depuis le CRAN :
 
 ``` r
 
@@ -98,12 +99,11 @@ install.packages("rjd3production")
 remotes::install_github("InseeFr/rjd3production@*release")
 ```
 
-- De
-  [r-universe](https://TanguyBarthelemy.r-universe.dev/rjd3production) :
+- De [r-universe](https://InseeFr.r-universe.dev/rjd3production) :
 
 ``` r
 
-install.packages("rjd3production", repos = c("https://TanguyBarthelemy.r-universe.dev", "https://cloud.r-project.org"))
+install.packages("rjd3production", repos = c("https://InseeFr.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 ### Version de développement
@@ -117,22 +117,26 @@ Vous pouvez installer la version de développement de
 remotes::install_github("InseeFr/rjd3production")
 ```
 
-## 🇬🇧 README in english
-
 ### Overview
 
-**{rjd3production}** helps producers of seasonal data to set up
-production lines.
+**{rjd3production}** helps setting up a production process of seasonally
+adjusted (SA) data with [JDemetra+](https://jdemetra.org/).
 
-In particular, it enables you to:
+Form more information on this type of statistical production check out
+<https://prod.jdemetra.org/>.
 
-- Create JDemetra+-compatible French calendars and calendar regressors
+Users of the Graphical User Interface can automate many operations which
+would otherwise be click-intensive.
 
-- Identify SAIs by name
+In particular, it allows to:
 
-- Select calendar sets for one or more series
+- Identify SA-items by name
 
-- Manipulate Workspace calendar regressors and outliers according to the
+- Create JDemetra+-compatible (French) calendars and calendar regressors
+
+- Select optimal calendar regressors for one or several series
+
+- Wrangle calendar regressors and outliers in a workspace with the
   following dynamics:
 
   - The `import_XXX()` and `export_XXX()` functions convert data.frames
@@ -179,9 +183,16 @@ flowchart LR
 
 ### Installation
 
-To get the current stable version (from the latest release):
+**{rjd3production}** relies on the
+[**{rJava}**](https://CRAN.R-project.org/package=rJava) package
 
-From CRAN:
+Running rjd3 packages requires **Java 21 or higher**. Instructions on
+how to set up this configuration in R are available
+[here](https://doc.jdemetra.org/#Rconfig).
+
+To get the latest release:
+
+- From CRAN :
 
 ``` r
 
@@ -196,12 +207,11 @@ install.packages("rjd3production")
 remotes::install_github("InseeFr/rjd3production@*release")
 ```
 
-- From
-  [r-universe](https://TanguyBarthelemy.r-universe.dev/rjd3production):
+- From [r-universe](https://InseeFr.r-universe.dev/rjd3production):
 
 ``` r
 
-install.packages("rjd3production", repos = c("https://TanguyBarthelemy.r-universe.dev", "https://cloud.r-project.org"))
+install.packages("rjd3production", repos = c("https://InseeFr.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
 ### Development version
