@@ -12,6 +12,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 #### Fixed
 
+- `random_add_ramp()`: ramp names are now generated from the ramp
+  start/end dates instead of the (non-existent) outlier type/date
+  fields, which used to produce invalid names.
 - [`assign_outliers()`](https://inseefr.github.io/rjd3production/reference/regression_tools.md):
   outliers are now assigned to the matching series instead of a
   hardcoded series name.

@@ -29,4 +29,5 @@ The objective is to enable:
 ``` r
 set.seed(1L)
 spec <- random_spec()
+#> Warning: autmodel enabled: the parameters will not impact the final parameters
 ```
