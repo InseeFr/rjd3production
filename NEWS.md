@@ -9,6 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+* `verif_LY()`: fix typo with `"Multiplicatif"` instead of `"Multiplicative"`, to select the mod.
 * `random_add_ramp()`: ramp names are now generated from the ramp start/end dates instead of the (non-existent) outlier type/date fields, which used to produce invalid names.
 * `assign_outliers()`: outliers are now assigned to the matching series instead of a hardcoded series name.
 
