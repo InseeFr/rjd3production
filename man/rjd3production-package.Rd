@@ -4,7 +4,7 @@
 \name{rjd3production-package}
 \alias{rjd3production}
 \alias{rjd3production-package}
-\title{rjd3production: Automate production of Seasonally Adjusted data with 'JDemetra+' and R}
+\title{rjd3production: Automate Production of Seasonally Adjusted Data with 'JDemetra+' and R}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
