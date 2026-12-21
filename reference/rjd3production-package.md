@@ -1,4 +1,4 @@
-# rjd3production: Automate production of Seasonally Adjusted data with 'JDemetra+' and R
+# rjd3production: Automate Production of Seasonally Adjusted Data with 'JDemetra+' and R
 
 A comprehensive tool for setting up production processes of seasonally
 adjusted data, using 'JDemetra+' (version 3) and 'rjdverse' packages.
