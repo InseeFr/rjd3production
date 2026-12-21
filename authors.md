@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/InseeFr/rjd3production/blob/develop/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/InseeFr/rjd3production/blob/v1.3.0/DESCRIPTION)
 
 Barthelemy T, Delaune E, Smyk A (2026). *rjd3production: Automate
 Production of Seasonally Adjusted Data with 'JDemetra+' and R*. R

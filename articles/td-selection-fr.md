@@ -79,9 +79,9 @@ au format `.yaml` et le réimporter ultérieurement :
 
 path_td <- tempfile(pattern = "td-table", fileext = ".yaml")
 export_td(td_table, path_td)
-#> The td table will be written at /tmp/RtmpYQAxVU/td-table22aa290cb05e.yaml
+#> The td table will be written at /tmp/RtmpxD4Q4E/td-table213b47b4e59d.yaml
 td_table2 <- import_td(path = path_td)
-#> The td table will be read at  /tmp/RtmpYQAxVU/td-table22aa290cb05e.yaml
+#> The td table will be read at  /tmp/RtmpxD4Q4E/td-table213b47b4e59d.yaml
 waldo::compare(td_table, td_table2)
 #> ✔ No differences
 ```

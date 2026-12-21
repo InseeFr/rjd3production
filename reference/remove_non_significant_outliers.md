@@ -77,7 +77,7 @@ new_spec <- x13_spec() |>
 jws <- create_ws_from_data(x = ABS[, 1, drop = FALSE], spec = new_spec)
 path_ws <- tempfile(pattern = "ws", fileext = ".xml")
 save_workspace(jws, file = path_ws)
-#> The workspace will be written to /tmp/RtmpF2AFOi/ws1ed63b8d293a.xml.
+#> The workspace will be written to /tmp/RtmpTa3oYx/ws1d8468d2a67c.xml.
 
 # Remove non-significant outliers (p > 0.3) from a workspace
 remove_non_significant_outliers(
@@ -86,13 +86,13 @@ remove_non_significant_outliers(
     spec_type = c("Reference", "Estimation")
 )
 #> 
-#> 🏷 WS  ws1ed63b8d293a 
+#> 🏷 WS  ws1d8468d2a67c 
 #> 📌 SAI n° 1 
 #> [1] "X0.2.09.10.M"
 #>         series            name type       date
 #> 1 X0.2.09.10.M LS (1990-01-01)   LS 1990-01-01
 #> 💾 Saving WS file
-#> The workspace will be written to /tmp/RtmpF2AFOi/ws1ed63b8d293a.xml.
+#> The workspace will be written to /tmp/RtmpTa3oYx/ws1d8468d2a67c.xml.
 #> A workspace already exists and will be overwritten.
 # }
 ```

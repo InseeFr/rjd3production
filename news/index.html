@@ -45,7 +45,7 @@ mermaid.initialize({ startOnLoad: true }); }); </script></head><body>
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/InseeFr/rjd3production/blob/develop/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/InseeFr/rjd3production/blob/v1.3.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
@@ -53,13 +53,25 @@ mermaid.initialize({ startOnLoad: true }); }); </script></head><body>
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/" class="external-link">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html" class="external-link">Semantic Versioning</a>.</p>
 <div class="section level3">
-<h3 id="unreleased-1-3-0"><a href="https://github.com/InseeFr/rjd3production/compare/v1.2.0...HEAD" class="external-link">Unreleased</a><a class="anchor" aria-label="anchor" href="#unreleased-1-3-0"></a></h3>
+<h3 id="unreleased-1-3-0"><a href="https://github.com/InseeFr/rjd3production/compare/v1.3.0...HEAD" class="external-link">Unreleased</a><a class="anchor" aria-label="anchor" href="#unreleased-1-3-0"></a></h3>
+</div>
+<div class="section level3">
+<h3 id="id_130---1-3-0">
+<a href="https://github.com/InseeFr/rjd3production/compare/v1.2.0...v1.3.0" class="external-link">1.3.0</a> - 2026-12-21<a class="anchor" aria-label="anchor" href="#id_130---1-3-0"></a></h3>
 <div class="section level4">
 <h4 id="changed-1-3-0">Changed<a class="anchor" aria-label="anchor" href="#changed-1-3-0"></a></h4>
-<ul><li><p><code><a href="../reference/translate-spec.html">rev_spec()</a></code> now returns the most compact code to reproduce a specification. <a href="https://github.com/InseeFr/rjd3production/issues/72" class="external-link">#72</a> ### Fixed</p></li>
-<li><p><code><a href="../reference/diagnostics_selection.html">verif_LY()</a></code>: fix typo with <code>"Multiplicatif"</code> instead of <code>"Multiplicative"</code>, to select the mod.</p></li>
-<li><p><code>random_add_ramp()</code>: ramp names are now generated from the ramp start/end dates instead of the (non-existent) outlier type/date fields, which used to produce invalid names.</p></li>
-<li><p><code><a href="../reference/regression_tools.html">assign_outliers()</a></code>: outliers are now assigned to the matching series instead of a hardcoded series name.</p></li>
+<ul><li>
+<code><a href="../reference/translate-spec.html">rev_spec()</a></code> now returns the most compact code to reproduce a specification. <a href="https://github.com/InseeFr/rjd3production/issues/72" class="external-link">#72</a>
+</li>
+</ul></div>
+<div class="section level4">
+<h4 id="fixed-1-3-0">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0"></a></h4>
+<ul><li>
+<code><a href="../reference/diagnostics_selection.html">verif_LY()</a></code>: fix typo with <code>"Multiplicatif"</code> instead of <code>"Multiplicative"</code>, to select the mod.</li>
+<li>
+<code>random_add_ramp()</code>: ramp names are now generated from the ramp start/end dates instead of the (non-existent) outlier type/date fields, which used to produce invalid names.</li>
+<li>
+<code><a href="../reference/regression_tools.html">assign_outliers()</a></code>: outliers are now assigned to the matching series instead of a hardcoded series name.</li>
 </ul></div>
 </div>
 <div class="section level3">
@@ -87,7 +99,7 @@ mermaid.initialize({ startOnLoad: true }); }); </script></head><body>
 <li>Updated JARS from jdplus-main to 3.9.0</li>
 </ul></div>
 <div class="section level4">
-<h4 id="fixed-1-3-0">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0"></a></h4>
+<h4 id="fixed-1-3-0-1">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0-1"></a></h4>
 <ul><li>
 <code><a href="../reference/regression_tools.html">import_td()</a></code>, <code><a href="../reference/regression_tools.html">export_td()</a></code> and <code><a href="../reference/regression_tools.html">import_outliers()</a></code>: fixed typo in error message</li>
 <li>
@@ -112,7 +124,7 @@ mermaid.initialize({ startOnLoad: true }); }); </script></head><body>
 <li>The <code>point</code> argument from <code><a href="../reference/regression_tools.html">retrieve_outliers()</a></code>, <code><a href="../reference/regression_tools.html">retrieve_td()</a></code> have been renamed in <code>result</code>.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="fixed-1-3-0-1">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0-1"></a></h4>
+<h4 id="fixed-1-3-0-2">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0-2"></a></h4>
 <ul><li>The function <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd()</a></code> has been moved in <code><a href="../reference/init_env.html">init_env()</a></code> to fix a bug when setting working directory</li>
 </ul></div>
 <div class="section level4">
@@ -154,7 +166,7 @@ mermaid.initialize({ startOnLoad: true }); }); </script></head><body>
 <li>The column of the data.frame generated by <code><a href="../reference/select_td.html">select_td()</a></code> are <code>series</code> and <code>regs</code>.</li>
 </ul></div>
 <div class="section level4">
-<h4 id="fixed-1-3-0-2">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0-2"></a></h4>
+<h4 id="fixed-1-3-0-3">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-3-0-3"></a></h4>
 <ul><li>Bug in select regressors solved (when no TD is significative)</li>
 <li>If s has multiple columns, the first one will be taken into account in <code><a href="../reference/insee_modelling.html">create_insee_regressors()</a></code>
 </li>
