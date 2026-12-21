@@ -1,6 +1,6 @@
 # Changelog
 
-## rjd3production 1.2.0.9000
+## rjd3production 1.3.0
 
 All notable changes to this project will be documented in this file.
 

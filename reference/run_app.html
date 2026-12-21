@@ -12,7 +12,7 @@ mermaid.initialize({ startOnLoad: true }); }); </script></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">rjd3production</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -95,20 +95,20 @@ the columns <code>ws</code>, <code>SAI</code>, <code>series</code>, <code>date</
 <span class="r-in"><span><span class="va">path_rsa5</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>pattern <span class="op">=</span> <span class="st">"ws-rsa5"</span>, fileext <span class="op">=</span> <span class="st">".xml"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rjdverse.github.io/rjd3workspace/reference/save_workspace.html" class="external-link">save_workspace</a></span><span class="op">(</span><span class="va">jws_rsa3</span>, file <span class="op">=</span> <span class="va">path_rsa3</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> The workspace will be written to /tmp/Rtmp1W7u5h/ws-rsa31dbb72423b91.xml.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> The workspace will be written to /tmp/RtmpflBpkv/ws-rsa31e375cc41735.xml.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rjdverse.github.io/rjd3workspace/reference/save_workspace.html" class="external-link">save_workspace</a></span><span class="op">(</span><span class="va">jws_rsa5</span>, file <span class="op">=</span> <span class="va">path_rsa5</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> The workspace will be written to /tmp/Rtmp1W7u5h/ws-rsa51dbb475ffa7f.xml.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> The workspace will be written to /tmp/RtmpflBpkv/ws-rsa51e3721b2e1a.xml.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Compare the two workspace</span></span></span>
 <span class="r-in"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="compare.html">compare</a></span><span class="op">(</span><span class="va">path_rsa3</span>, <span class="va">path_rsa5</span>, series_names <span class="op">=</span> <span class="st">"X0.2.09.10.M"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                    ws          SAI series       date value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 ws-rsa31dbb72423b91 X0.2.09.10.M     a1 1982-04-01 460.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 ws-rsa31dbb72423b91 X0.2.09.10.M     a1 1982-05-01 502.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 ws-rsa31dbb72423b91 X0.2.09.10.M     a1 1982-06-01 443.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 ws-rsa31dbb72423b91 X0.2.09.10.M     a1 1982-07-01 459.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 ws-rsa31dbb72423b91 X0.2.09.10.M     a1 1982-08-01 438.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 ws-rsa31dbb72423b91 X0.2.09.10.M     a1 1982-09-01 465.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 ws-rsa31e375cc41735 X0.2.09.10.M     a1 1982-04-01 460.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 ws-rsa31e375cc41735 X0.2.09.10.M     a1 1982-05-01 502.6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 ws-rsa31e375cc41735 X0.2.09.10.M     a1 1982-06-01 443.8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 ws-rsa31e375cc41735 X0.2.09.10.M     a1 1982-07-01 459.1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 ws-rsa31e375cc41735 X0.2.09.10.M     a1 1982-08-01 438.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 ws-rsa31e375cc41735 X0.2.09.10.M     a1 1982-09-01 465.1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Launch the shiny app</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
