@@ -1,5 +1,5 @@
 Package: rjd3production
-Title: Automate production of Seasonally Adjusted data with 'JDemetra+'
+Title: Automate Production of Seasonally Adjusted Data with 'JDemetra+'
     and R
 Version: 1.3.0
 Authors@R: c(
